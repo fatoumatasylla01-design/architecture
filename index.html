@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARCHITECTURE INTÉRIEURE — Formation digitale (79€)</title>
+  <meta name="description" content="ARCHITECTURE INTÉRIEURE : une formation 100% digitale pour structurer ton monde intérieur et préparer INCARNÉE. 79€." />
+
+  <style>
+    :root{
+      --bg0:#0f0a14;
+      --bg1:#160c22;
+      --txt:#f6f2ff;
+      --muted: rgba(246,242,255,.78);
+      --accent:#c89cff;
+      --accent2:#ffccf7;
+      --line: rgba(255,255,255,.10);
+      --card: rgba(255,255,255,.04);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% 10%, rgba(200,156,255,.18), transparent 60%),
+                  radial-gradient(900px 500px at 80% 0%, rgba(255,204,247,.12), transparent 55%),
+                  linear-gradient(180deg, var(--bg0), #0b0710 60%, var(--bg0));
+      color: var(--txt);
+      line-height:1.6;
+    }
+
+    a{color:inherit}
+    .wrap{max-width: 980px; margin: 0 auto; padding: 28px 18px 80px;}
+    header{
+      padding: 54px 0 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 999px;
+      font-size: .92rem;
+      color: var(--muted);
+    }
+
+    h1{
+      margin: 18px 0 12px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height:1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .lead{
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 74ch;
+      margin: 0 0 18px;
+    }
+
+    .heroRow{
+      display:flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      align-items: center;
+    }
+
+    .price{
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--txt);
+    }
+
+    .price span{
+      color: var(--accent);
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      text-decoration:none;
+      font-weight: 700;
+      cursor:pointer;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+      min-width: 240px;
+      text-align:center;
+      white-space: nowrap;
+    }
+
+    .btnPrimary{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #120a18;
+      border-color: rgba(255,255,255,.0);
+    }
+    .btnPrimary:hover{transform: translateY(-1px)}
+    .btnGhost{
+      background: rgba(255,255,255,.03);
+      color: var(--txt);
+    }
+    .btnGhost:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.18)}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    @media(min-width: 900px){
+      .grid{grid-template-columns: 1.25fr .75fr;}
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    h2{
+      margin: 0 0 10px;
+      font-size: 1.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    h3{
+      margin: 18px 0 10px;
+      font-size: 1.1rem;
+    }
+
+    ul{margin: 10px 0 0 18px; color: var(--muted)}
+    li{margin: 8px 0}
+
+    .steps{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .step{
+      display:flex;
+      gap: 12px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+
+    .n{
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      display:flex; align-items:center; justify-content:center;
+      font-weight: 800;
+      background: rgba(200,156,255,.18);
+      border: 1px solid rgba(200,156,255,.25);
+      color: var(--txt);
+      flex: 0 0 auto;
+    }
+
+    .muted{color: var(--muted)}
+    .fineprint{font-size:.92rem; color: rgba(246,242,255,.65)}
+    .hr{height:1px; background: var(--line); margin: 18px 0}
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: rgba(246,242,255,.80);
+      font-size: .92rem;
+      margin-top: 8px;
+    }
+
+    footer{
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: rgba(246,242,255,.65);
+      font-size: .92rem;
+    }
+
+    .ctaBar{
+      position: sticky;
+      bottom: 0;
+      background: rgba(15,10,20,.72);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 12px 0;
+      margin-top: 34px;
+    }
+    .ctaInner{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display:flex;
+      gap: 12px;
+      align-items:center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">Formation digitale • 100% écrite • Prépare au programme INCARNÉE</div>
+      <h1>ARCHITECTURE INTÉRIEURE</h1>
+      <p class="lead">
+        Une formation écrite, claire et structurée pour <strong>stabiliser ton monde intérieur</strong>,
+        arrêter de vivre en réaction, et construire une base solide avant d’entrer dans <strong>INCARNÉE</strong>.
+      </p>
+
+      <div class="heroRow">
+        <div class="price">Tarif : <span>79 €</span> (paiement unique)</div>
+        <a class="btn btnPrimary" href="#acces">Accéder à la formation</a>
+        <a class="btn btnGhost" href="#programme">Voir le programme</a>
+      </div>
+
+      <div class="pill">Accès envoyé par email sous <strong>24h</strong> après paiement</div>
+      <p class="fineprint" style="margin-top:10px;">
+        Fonctionnement : tu remplis le formulaire → tu es redirigée vers le paiement PayPal → je t’envoie le lien du programme par email sous 24h.
+      </p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Pourquoi cette formation existe</h2>
+        <p class="muted">
+          Ce n’est pas un manque de motivation. C’est souvent un manque de structure intérieure :
+          émotions qui débordent, mental qui négocie, énergie qui chute, décisions instables.
+        </p>
+        <ul>
+          <li>Tu comprends beaucoup… mais tu n’arrives pas à tenir dans le temps.</li>
+          <li>Tu te sens puissante un jour, épuisée le lendemain.</li>
+          <li>Tu veux avancer, mais tu retombes dans les mêmes schémas.</li>
+        </ul>
+
+        <div class="hr"></div>
+
+        <h3>Ce que tu construis ici</h3>
+        <ul>
+          <li>Une stabilité émotionnelle durable (sans te couper de toi).</li>
+          <li>Une structure identitaire claire (moins réactive, plus souveraine).</li>
+          <li>Une discipline douce (tenable, réaliste, répétable).</li>
+          <li>Une passerelle propre vers INCARNÉE.</li>
+        </ul>
+      </section>
+
+      <aside class="card" id="acces">
+        <h2>Accès en 2 étapes (obligatoire)</h2>
+        <p class="muted">Pour recevoir l’accès, le passage par le formulaire est nécessaire :</p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="n">1</div>
+            <div>
+              <strong>Formulaire Google (court)</strong><br>
+              <span class="muted">Tu laisses tes infos (email) pour l’envoi du programme.</span>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="n">2</div>
+            <div>
+              <strong>Paiement PayPal (79€)</strong><br>
+              <span class="muted">À la fin du formulaire, tu accèdes au paiement PayPal.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <!-- Bouton unique -> Google Form -->
+        <a class="btn btnPrimary" href="https://forms.gle/aZ4uuvk1JEYeN4Ui8" target="_blank" rel="noopener">
+          Commencer (Formulaire → PayPal)
+        </a>
+
+        <p class="fineprint" style="margin-top:12px;">
+          Après paiement, le lien d’accès au programme est envoyé par email sous <strong>24h</strong>.
+        </p>
+
+        <p class="fineprint">
+          Astuce : vérifie aussi tes spams / promotions.
+        </p>
+      </aside>
+    </div>
+
+    <section class="card" id="programme" style="margin-top:14px;">
+      <h2>Programme complet</h2>
+      <p class="muted">
+        Formation <strong>100% écrite</strong> (PDF + exercices + templates). Objectif : te donner une base stable, claire et durable.
+      </p>
+
+      <h3>BLOC 1 — Cartographie intérieure</h3>
+      <ul>
+        <li>Comprendre ton fonctionnement : mental / émotion / corps.</li>
+        <li>Identifier tes schémas dominants (fuite, contrôle, hyper-adaptation…).</li>
+        <li>Diagnostiquer où tu perds ton énergie et pourquoi.</li>
+      </ul>
+
+      <h3>BLOC 2 — Stabilisation émotionnelle</h3>
+      <ul>
+        <li>Ressentir sans t’identifier.</li>
+        <li>Sortir de la rumination et du besoin de témoin.</li>
+        <li>Protocole écrit de retour au calme.</li>
+      </ul>
+
+      <h3>BLOC 3 — Structure identitaire</h3>
+      <ul>
+        <li>Identité réelle vs identité de survie.</li>
+        <li>Repositionnement : limites, standards, non-négociables.</li>
+        <li>Passer de “je réagis” à “je choisis”.</li>
+      </ul>
+
+      <h3>BLOC 4 — Reprogrammation écrite (sobre & efficace)</h3>
+      <ul>
+        <li>Pourquoi certaines affirmations te dopent puis te vident.</li>
+        <li>Créer des phrases qui structurent : phrase-racine → preuve → micro-action.</li>
+        <li>Pack d’affirmations structurantes + modèle réutilisable.</li>
+      </ul>
+
+      <h3>BLOC 5 — Discipline douce (durable)</h3>
+      <ul>
+        <li>Installer un cadre sans te rigidifier.</li>
+        <li>Routine minimaliste (10–15 min/jour).</li>
+        <li>Stopper le mode “tout ou rien”.</li>
+      </ul>
+
+      <h3>BLOC 6 — Passerelle vers INCARNÉE</h3>
+      <ul>
+        <li>Auto-évaluation : es-tu prête à aller plus profond ?</li>
+        <li>Clarifier ton intention et ton axe de transformation.</li>
+        <li>Plan de suite clair (sans flou, sans dépendance).</li>
+      </ul>
+
+      <div class="hr"></div>
+
+      <h3>Livraison</h3>
+      <p class="muted">
+        À la fin du formulaire, tu accèdes au paiement PayPal.
+        Ensuite, tu reçois le <strong>lien d’accès par email sous 24h</strong>.
+      </p>
+
+      <a class="btn btnPrimary" href="https://forms.gle/aZ4uuvk1JEYeN4Ui8" target="_blank" rel="noopener">
+        Accéder à la formation (Formulaire → PayPal)
+      </a>
+    </section>
+
+    <section class="card" id="apropos" style="margin-top:14px;">
+      <h2>À propos</h2>
+      <p class="muted">
+        Je suis <strong>Fatoumata</strong>. Je fais le pont entre la sagesse intérieure et les outils concrets :
+        entre la spiritualité et le pragmatisme, entre l’intuition et la structure.
+      </p>
+
+      <p class="muted">
+        Ma mission : t’accompagner à construire une stabilité profonde — pas une motivation fragile.
+        Une transformation durable commence toujours par une base : <strong>ton architecture intérieure</strong>.
+      </p>
+
+      <ul>
+        <li><strong>Mindset & identité :</strong> sortir des schémas répétitifs, reprendre son axe.</li>
+        <li><strong>Structure émotionnelle :</strong> stabiliser sans se rigidifier.</li>
+        <li><strong>Alignement & action :</strong> clarifier, décider, tenir un cadre.</li>
+      </ul>
+
+      <div class="hr"></div>
+
+      <p class="muted">
+        <strong>ARCHITECTURE INTÉRIEURE</strong> est une porte d’entrée.
+        Si tu veux aller plus loin ensuite, le programme <strong>INCARNÉE</strong> est l’étape suivante.
+      </p>
+
+      <a class="btn btnGhost" href="https://forms.gle/aZ4uuvk1JEYeN4Ui8" target="_blank" rel="noopener">
+        Je commence maintenant
+      </a>
+    </section>
+
+    <footer>
+      <div class="muted">
+        Mentions : ce contenu n’est pas une thérapie et ne remplace pas un suivi médical/psychologique si nécessaire.
+        Résultats variables selon implication.
+      </div>
+    </footer>
+  </div>
+
+  <div class="ctaBar">
+    <div class="ctaInner">
+      <div>
+        <strong>ARCHITECTURE INTÉRIEURE</strong><br>
+        <span class="muted">79€ • Formulaire → PayPal • Accès envoyé par email sous 24h</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn btnPrimary" href="https://forms.gle/aZ4uuvk1JEYeN4Ui8" target="_blank" rel="noopener">
+          Commencer
+        </a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
